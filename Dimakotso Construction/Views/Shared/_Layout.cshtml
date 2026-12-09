@@ -153,6 +153,82 @@
             color: rgba(255,255,255,0.45);
             font-size: 13px;
         }
+        
+        /* Responsive site shell: preserve the desktop layout and stack navigation on smaller screens. */
+        @media (max-width: 991.98px) {
+            body {
+                flex-direction: column;
+            }
+
+            .site-nav {
+                position: relative;
+                width: 100%;
+                height: auto;
+                min-height: 0;
+                padding: 1rem 1.25rem;
+                gap: 1rem;
+                border-right: 0;
+                border-bottom: 2px solid var(--gold);
+            }
+
+            .nav-links {
+                flex-direction: row;
+                flex-wrap: wrap;
+                align-items: center;
+                gap: 0.75rem 1rem;
+            }
+
+            .nav-links form {
+                margin: 0;
+            }
+
+            .nav-logout-btn {
+                width: auto;
+                min-width: 88px;
+            }
+
+            .content-wrapper {
+                min-width: 0;
+                width: 100%;
+                overflow-y: visible;
+            }
+
+            main {
+                min-width: 0;
+                padding: 1.5rem;
+            }
+
+            .site-footer {
+                padding: 1.5rem;
+            }
+        }
+
+        @media (max-width: 575.98px) {
+            .site-nav {
+                padding: 1rem;
+            }
+
+            .nav-logo {
+                align-items: flex-start;
+            }
+
+            .nav-links {
+                gap: 0.65rem 0.85rem;
+            }
+
+            .nav-links a {
+                font-size: 0.875rem;
+            }
+
+            main {
+                padding: 1rem;
+            }
+
+            .site-footer {
+                padding: 1rem;
+            }
+        }
+
     </style>
 
     @await RenderSectionAsync("Styles", required: false)
